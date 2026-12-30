@@ -9,4 +9,5 @@ Comment=Install fonts from online sources.
 Type=Application
 Categories=Utility;
 StartupNotify=true
+DBusActivatable=true
 X-Purism-FormFactor=Workstation;Mobile;
