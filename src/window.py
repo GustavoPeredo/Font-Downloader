@@ -149,6 +149,7 @@ class FontdownloaderWindow(Handy.Window):
         self.defaultPath = path.join(path.expanduser('~'), '.local/share/fonts') if self.settings.get_string('default-directory') == 'Default' else self.settings.get_string('default-directory')
         self.jsonOfInstalledFonts = json.loads(self.settings.get_string('installed-fonts'))
         self.CurrentSelectedFont = ''
+        self.CurrentSelectedFontData = None
         self.CurrentText = SAMPLE_STRING
         self.CurrentFilters = {
             'serif': self.serif_check.get_active(),
@@ -426,12 +427,12 @@ class FontdownloaderWindow(Handy.Window):
         #This function gets the selected font's link and downloads
         #to the '.local/share/fonts' directory
         if environ['XDG_SESSION_TYPE'].lower() == "wayland":
-            data = self.fonts_list.get_selected_row().get_child().data
+            data = self.CurrentSelectedFontData
             thread = threading.Thread(target=GLib.idle_add, args=(self.updateProgressBar, self.defaultPath, data['files'], False, data))
             thread.daemon = True
             thread.start()
         else:
-            data = self.fonts_list.get_selected_row().get_child().data
+            data = self.CurrentSelectedFontData
             thread = threading.Thread(target=GLib.idle_add, args=(self.updateProgressBarX11, self.defaultPath, data['files'], False, data))
             thread.daemon = True
             thread.start()
@@ -443,7 +444,7 @@ class FontdownloaderWindow(Handy.Window):
                 Gtk.FileChooserAction.SELECT_FOLDER,
                 (Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL,
                  Gtk.STOCK_OPEN, Gtk.ResponseType.OK))
-        links = self.fonts_list.get_selected_row().get_child().data['files']
+        links = self.CurrentSelectedFontData['files']
 
         response = dialog.run()
 
@@ -538,10 +539,12 @@ class FontdownloaderWindow(Handy.Window):
 
     def fontChanged(self, *args, **kwargs):
         #Whenever the user does something that should change the font preview:
-        if self.fonts_list.get_selected_row():
+        selected_row = self.fonts_list.get_selected_row()
+        if selected_row:
             #We colect the data from the selected font
             #The variable CurrentSelectedFont carries the font name
-            self.CurrentSelectedFont = self.fonts_list.get_selected_row().get_child().data['family']
+            self.CurrentSelectedFontData = selected_row.get_child().data
+            self.CurrentSelectedFont = self.CurrentSelectedFontData['family']
 
         self.main_install_button.set_sensitive(False)
         self.main_download_button.set_sensitive(False)
@@ -580,7 +583,7 @@ class FontdownloaderWindow(Handy.Window):
         #Load the html, set title and subtitle
         self.font_preview.load_html(self.html)
         self.headerbar2.set_title(self.CurrentSelectedFont)
-        font_category = self.fonts_list.get_selected_row().get_child().data['category']
+        font_category = self.CurrentSelectedFontData['category']
         self.headerbar2.set_subtitle(_('sans-serif')
             if font_category=='sans-serif'
             else (_('serif') if font_category=='serif' else (_('display')
