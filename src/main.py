@@ -23,7 +23,7 @@ gi.require_version('Handy', '1')
 gi.require_version('WebKit2', '4.1')
 gi.require_version('Pango', '1.0')
 
-from gi.repository import Gtk, Gio, Handy
+from gi.repository import Gtk, Gio, Handy, GLib
 if True: #os.environ['XDG_SESSION_TYPE'].lower() == "wayland"
     from .window import FontdownloaderWindow
 else:
@@ -43,5 +43,7 @@ class Application(Gtk.Application):
 
 
 def main(version):
+    GLib.set_prgname('org.gustavoperedo.FontDownloader')
+
     app = Application()
     return app.run(sys.argv)
