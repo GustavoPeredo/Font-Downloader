@@ -45,3 +45,13 @@ if compile_schemas.found()
     args: ['--strict', '--dry-run', meson.current_source_dir()]
   )
 endif
+
+service_conf = configuration_data()
+service_conf.set('bindir', get_option('prefix') / get_option('bindir'))
+
+configure_file(
+  input: 'org.gustavoperedo.FontDownloader.service.in',
+  output: 'org.gustavoperedo.FontDownloader.service',
+  configuration: service_conf,
+  install_dir: get_option('datadir') / 'dbus-1/services'
+)
