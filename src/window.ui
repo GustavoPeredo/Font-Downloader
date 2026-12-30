@@ -32,7 +32,7 @@
                   <object class="GtkImage">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="icon-name">emblem-ok-symbolic</property>
+                    <property name="icon-name">object-select-symbolic</property>
                   </object>
                 </child>
                 <style>
@@ -58,7 +58,7 @@
                   <object class="GtkImage">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="icon-name">emblem-ok-symbolic</property>
+                    <property name="icon-name">object-select-symbolic</property>
                   </object>
                 </child>
                 <style>
@@ -270,12 +270,12 @@
   <object class="GtkImage" id="image4">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="icon-name">emblem-ok-symbolic</property>
+    <property name="icon-name">object-select-symbolic</property>
   </object>
   <object class="GtkImage" id="image5">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="icon-name">emblem-ok-symbolic</property>
+    <property name="icon-name">object-select-symbolic</property>
     <style>
       <class name="color-button"/>
       <class name="dark-color"/>
